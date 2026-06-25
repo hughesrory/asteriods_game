@@ -49,6 +49,13 @@ def main():
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
+
+
+            for shot in shots:
+                if aster.collides_with(shot):
+                    log_event("asteroid_shot")
+                    aster.kill()
+                    shot.kill()
         for drawing in drawable:
             drawing.draw(screen)
         pygame.display.flip()
