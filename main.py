@@ -10,6 +10,7 @@ from shot import Shot
 import sys
 
 def main():
+    player_score: int = 0
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
     print(f"Screen width: {SCREEN_WIDTH}\nScreen height: {SCREEN_HEIGHT}")
 
@@ -40,6 +41,7 @@ def main():
         log_state()
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
+                print(f"You shot {player_score} asteroids this game!")
                 return
         
         screen.fill("black")
@@ -48,18 +50,22 @@ def main():
             if aster.collides_with(player1):
                 log_event("player_hit")
                 print("Game over!")
+                print(f"You shot {player_score} asteroids this game!")
                 sys.exit()
 
 
             for shot in shots:
                 if aster.collides_with(shot):
                     log_event("asteroid_shot")
-                    aster.kill()
+                    player_score +=1
+                    aster.split()
                     shot.kill()
         for drawing in drawable:
             drawing.draw(screen)
         pygame.display.flip()
         dt = clock.tick(60) / 1000
+    
+    
 
 
 
